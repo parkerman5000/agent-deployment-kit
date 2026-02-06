@@ -1,0 +1,27 @@
+# Agent Deployment Kit — Observability Configuration
+
+server:
+  port: 4000
+  host: 0.0.0.0
+
+dashboard:
+  port: 5173
+  host: 0.0.0.0
+
+logging:
+  level: info            # debug | info | warn | error
+  format: json           # json | text
+  dir: ./logs
+  audit_file: audit.jsonl
+  rotate: true
+  max_size_mb: 100
+  max_files: 10
+
+metrics:
+  retention_hours: 168   # 7 days
+  flush_interval_ms: 5000
+
+# tmux session names for the observability stack
+tmux:
+  server_session: obs-server
+  client_session: obs-client

@@ -1,0 +1,45 @@
+# Agent Deployment Kit — Hooks Configuration
+# Defines which hooks are active and their execution order.
+
+hooks:
+  # Pre-action hooks run before tool execution
+  # Exit 0 = allow, Exit 1 = deny (reason on stderr)
+  pre_action:
+    - name: destructive-command-blocker
+      path: ./hooks/guardrails/block-destructive.sh
+      enabled: true
+      priority: 1    # Lower = runs first
+
+    - name: secrets-scanner
+      path: ./hooks/guardrails/scan-secrets.sh
+      enabled: true
+      priority: 2
+
+    - name: path-boundary-check
+      path: ./hooks/guardrails/check-boundaries.sh
+      enabled: true
+      priority: 3
+
+    - name: pre-action-logger
+      path: ./hooks/pre-action/log-action.sh
+      enabled: true
+      priority: 10
+
+  # Post-action hooks run after tool execution
+  post_action:
+    - name: post-action-logger
+      path: ./hooks/post-action/log-result.sh
+      enabled: true
+      priority: 1
+
+    - name: metrics-emitter
+      path: ./hooks/post-action/emit-metrics.sh
+      enabled: true
+      priority: 2
+
+  # Notification hooks fire on system events
+  notification:
+    - name: dashboard-notifier
+      path: ./hooks/post-action/notify-dashboard.sh
+      enabled: true
+      priority: 1

@@ -1,0 +1,23 @@
+# Logs
+logs/
+*.log
+
+# Local config (template is tracked, local copy is not)
+configs/agent.yaml
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local

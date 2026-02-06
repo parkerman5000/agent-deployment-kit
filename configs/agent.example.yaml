@@ -1,0 +1,49 @@
+# Agent Deployment Kit — Agent Configuration
+# Copy this file to agent.yaml and customize for your environment.
+
+agent:
+  # Workspace directory the agent operates in
+  workspace: ~/projects/my-project
+
+  # Claude model to use
+  model: claude-opus-4-6
+
+  # Permission levels: allow | prompt | deny
+  permissions:
+    bash: prompt           # Ask before shell commands
+    file_write: allow      # Allow file creation/editing
+    file_read: allow       # Allow file reading
+    git: prompt            # Ask before git operations
+    web_fetch: prompt      # Ask before web requests
+
+  # Working directory restrictions
+  boundaries:
+    allowed_paths:
+      - ~/projects/
+      - /tmp/
+    denied_paths:
+      - ~/
+      - /etc/
+      - /usr/
+
+hooks:
+  enabled: true
+  config: ./configs/hooks.yaml
+
+observability:
+  enabled: true
+  dashboard: true
+  metrics_port: 4000
+  dashboard_port: 5173
+  log_dir: ./logs
+  audit_file: ./logs/audit.jsonl
+
+# MCP server integrations (optional)
+mcp_servers: []
+  # - name: filesystem
+  #   command: npx @anthropic/mcp-server-filesystem
+  #   args: ["/home/user/workspace"]
+  # - name: github
+  #   command: npx @anthropic/mcp-server-github
+  #   env:
+  #     GITHUB_TOKEN: "${GITHUB_TOKEN}"
